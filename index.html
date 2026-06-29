@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>허진문 | 사무자동화 전문가 - 온라인 명함 & 이력서</title>
+
+    <!-- SEO 기본 메타 태그 -->
+    <meta name="description" content="AI 에이전트(Antigravity)를 활용한 사무자동화 전문가 허진문의 온라인 명함과 이력서입니다. 엑셀·PPT 자동화, PDF 병합, 프롬프트 설계 등 반복 업무를 혁신합니다.">
+    <meta name="keywords" content="허진문, 사무자동화, AI 에이전트, Antigravity, 온라인 명함, 이력서, 포트폴리오, 프롬프트 엔지니어링, 업무 자동화">
+    <meta name="author" content="허진문 (Jinmun Heo)">
+    <meta name="robots" content="index, follow">
+
+    <!-- ===== Open Graph (페이스북 / 카카오톡 미리보기) ===== -->
+    <!-- 배포 후 og:url과 og:image의 URL을 실제 주소로 교체하세요 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="허진문 | 사무자동화 전문가 & AI 에이전트 컨트롤러">
+    <meta property="og:description" content="유니폼 업체 자재 관리 5년 경력 + AI 에이전트(Antigravity)로 엑셀·PPT 자동화, PDF 병합, 프롬프트 설계까지. 반복 업무를 제로로 만드는 전문가의 온라인 명함입니다.">
+    <meta property="og:image" content="og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="허진문 - 사무자동화 전문가 디지털 명함 미리보기">
+    <meta property="og:url" content="https://your-site.netlify.app">
+    <meta property="og:site_name" content="허진문의 디지털 명함">
+    <meta property="og:locale" content="ko_KR">
+
+    <!-- ===== Twitter(X) 카드 ===== -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="허진문 | 사무자동화 전문가 & AI 에이전트 컨트롤러">
+    <meta name="twitter:description" content="AI 에이전트로 반복 업무를 자동화하는 전문가의 온라인 명함 & 이력서">
+    <meta name="twitter:image" content="og-image.png">
+    <meta name="twitter:image:alt" content="허진문 - 사무자동화 전문가 디지털 명함">
+
+    <!-- 폰트 -->
+    <link rel="stylesheet" as="style" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <!-- 아이콘 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 인터랙티브 배경 -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow" id="bg-glow"></div>
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+
+    <!-- 파티클 캔버스 -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- 고정 전환 버튼 -->
+    <button id="view-toggle-btn" class="toggle-btn" aria-label="명함 및 이력서 전환">
+        <div class="btn-inner">
+            <span class="btn-icon"><i class="fa-solid fa-file-invoice"></i></span>
+            <span class="btn-text">이력서 보기</span>
+        </div>
+        <div class="btn-glow"></div>
+    </button>
+
+    <!-- 메인 컨테이너 -->
+    <main class="app-container">
+        <div id="card-wrapper" class="card-wrapper">
+            <div id="card-inner" class="card-inner">
+
+                <!-- ===== 1. 명함 (앞면) ===== -->
+                <section class="card-face card-front">
+                    <div class="card-content">
+                        <!-- 장식 요소 -->
+                        <div class="card-noise"></div>
+                        <div class="card-border-glow"></div>
+                        <div class="card-corner top-left"></div>
+                        <div class="card-corner top-right"></div>
+                        <div class="card-corner bottom-left"></div>
+                        <div class="card-corner bottom-right"></div>
+
+                        <!-- 상단 바 -->
+                        <div class="card-topbar">
+                            <div class="status-dot"></div>
+                            <span class="topbar-label">DIGITAL CARD</span>
+                            <div class="card-chip"><i class="fa-solid fa-microchip"></i></div>
+                        </div>
+
+                        <!-- 프로필 섹션 -->
+                        <div class="profile-section">
+                            <div class="profile-img-container">
+                                <div class="profile-ring"></div>
+                                <div class="default-avatar">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                            </div>
+                            <div class="profile-intro">
+                                <span class="badge">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    Office Automation Expert
+                                </span>
+                                <h1 class="name">
+                                    허진문
+                                    <span class="eng-name">Jinmun Heo</span>
+                                </h1>
+                                <p class="job-title">
+                                    <span class="typing-text" id="typing-text"></span>
+                                    <span class="typing-cursor">|</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="divider">
+                            <div class="divider-glow"></div>
+                        </div>
+
+                        <!-- 연락처 -->
+                        <div class="contact-section">
+                            <a href="mailto:jinmun@example.com" class="contact-item">
+                                <span class="icon"><i class="fa-regular fa-envelope"></i></span>
+                                <span class="value">jinmun@example.com</span>
+                                <span class="contact-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                            </a>
+                            <a href="tel:010-5454-5454" class="contact-item">
+                                <span class="icon"><i class="fa-solid fa-mobile-screen-button"></i></span>
+                                <span class="value">010-5454-5454</span>
+                                <span class="contact-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                            </a>
+                            <div class="contact-item">
+                                <span class="icon"><i class="fa-solid fa-location-dot"></i></span>
+                                <span class="value">서울특별시 성동구</span>
+                            </div>
+                        </div>
+
+                        <!-- SNS 링크 -->
+                        <div class="social-links">
+                            <a href="#" class="social-btn" aria-label="GitHub" target="_blank"
+                                rel="noopener noreferrer" data-tooltip="GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                            <a href="#" class="social-btn" aria-label="Blog" target="_blank"
+                                rel="noopener noreferrer" data-tooltip="Blog">
+                                <i class="fa-solid fa-blog"></i>
+                            </a>
+                            <a href="#" class="social-btn" aria-label="KakaoTalk" target="_blank"
+                                rel="noopener noreferrer" data-tooltip="KakaoTalk">
+                                <i class="fa-solid fa-comment"></i>
+                            </a>
+                            <a href="#" class="social-btn" aria-label="Instagram" target="_blank"
+                                rel="noopener noreferrer" data-tooltip="Instagram">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== 2. 이력서 (뒷면) ===== -->
+                <section class="card-face card-back">
+                    <div class="card-content">
+                        <div class="card-noise"></div>
+                        <div class="card-border-glow"></div>
+
+                        <!-- 이력서 헤더 -->
+                        <header class="resume-header">
+                            <div class="resume-meta">
+                                <div class="resume-name-row">
+                                    <h2 class="resume-name">허진문</h2>
+                                    <span class="resume-badge">RESUME</span>
+                                </div>
+                                <p class="resume-subtitle">AI 기술로 실무 생산성을 극대화하는 파트너</p>
+                            </div>
+                            <div class="resume-avatar">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                        </header>
+
+                        <!-- 이력서 본문 (스크롤 영역) -->
+                        <div class="resume-body">
+
+                            <!-- About Me -->
+                            <div class="resume-section fade-in-section">
+                                <h3 class="section-title">
+                                    <span class="section-icon"><i class="fa-regular fa-face-smile"></i></span>
+                                    About Me
+                                </h3>
+                                <p class="section-desc">
+                                    유니폼 제조업체에서 <strong>5년간</strong> 체계적인 자재 관리 실무를 수행한 뒤, 
+                                    AI 에이전트(Antigravity)를 활용하여 <strong>사무 업무 전반의 자동화 시스템</strong>을 
+                                    구축하는 전문가로 전향했습니다. 단순 반복 수작업을 진단하고 엑셀·PPT 자동화, 
+                                    PDF 병합, 폴더 정리 등의 고도의 에이전트 제어법으로 <strong>업무 속도를 혁신</strong>합니다.
+                                </p>
+                            </div>
+
+                            <!-- 핵심 역량 (비주얼 카드) -->
+                            <div class="resume-section fade-in-section">
+                                <h3 class="section-title">
+                                    <span class="section-icon"><i class="fa-solid fa-star"></i></span>
+                                    핵심 역량
+                                </h3>
+                                <div class="highlight-cards">
+                                    <div class="highlight-card">
+                                        <div class="highlight-icon"><i class="fa-solid fa-robot"></i></div>
+                                        <div class="highlight-info">
+                                            <span class="highlight-label">AI 에이전트 제어</span>
+                                            <span class="highlight-value">Antigravity 마스터</span>
+                                        </div>
+                                    </div>
+                                    <div class="highlight-card">
+                                        <div class="highlight-icon"><i class="fa-solid fa-chart-line"></i></div>
+                                        <div class="highlight-info">
+                                            <span class="highlight-label">보고서 자동화</span>
+                                            <span class="highlight-value">Excel → PPT 파이프라인</span>
+                                        </div>
+                                    </div>
+                                    <div class="highlight-card">
+                                        <div class="highlight-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                                        <div class="highlight-info">
+                                            <span class="highlight-label">수작업 제로화</span>
+                                            <span class="highlight-value">PDF 병합 · 이미지 가공</span>
+                                        </div>
+                                    </div>
+                                    <div class="highlight-card">
+                                        <div class="highlight-icon"><i class="fa-solid fa-book-open"></i></div>
+                                        <div class="highlight-info">
+                                            <span class="highlight-label">프롬프트 설계</span>
+                                            <span class="highlight-value">전용 명령어 가이드 구축</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Skills -->
+                            <div class="resume-section fade-in-section">
+                                <h3 class="section-title">
+                                    <span class="section-icon"><i class="fa-solid fa-laptop-code"></i></span>
+                                    Skills & Tools
+                                </h3>
+                                <div class="skills-grid">
+                                    <div class="skill-item">
+                                        <div class="skill-header">
+                                            <span class="skill-name">AI Agent Control</span>
+                                            <span class="skill-level">Expert</span>
+                                        </div>
+                                        <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+                                    </div>
+                                    <div class="skill-item">
+                                        <div class="skill-header">
+                                            <span class="skill-name">Prompt Engineering</span>
+                                            <span class="skill-level">Advanced</span>
+                                        </div>
+                                        <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+                                    </div>
+                                    <div class="skill-item">
+                                        <div class="skill-header">
+                                            <span class="skill-name">Office Automation</span>
+                                            <span class="skill-level">Expert</span>
+                                        </div>
+                                        <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+                                    </div>
+                                    <div class="skill-item">
+                                        <div class="skill-header">
+                                            <span class="skill-name">Materials Management</span>
+                                            <span class="skill-level">Expert</span>
+                                        </div>
+                                        <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+                                    </div>
+                                    <div class="skill-item">
+                                        <div class="skill-header">
+                                            <span class="skill-name">HTML / CSS / JS</span>
+                                            <span class="skill-level">Basic</span>
+                                        </div>
+                                        <div class="skill-bar"><div class="skill-fill" data-width="45"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Experience -->
+                            <div class="resume-section fade-in-section">
+                                <h3 class="section-title">
+                                    <span class="section-icon"><i class="fa-solid fa-briefcase"></i></span>
+                                    Experience
+                                </h3>
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">
+                                            <div class="timeline-dot"></div>
+                                            <div class="timeline-line"></div>
+                                        </div>
+                                        <div class="timeline-content">
+                                            <div class="timeline-badge now">현재</div>
+                                            <div class="time">2026.01 - 현재</div>
+                                            <div class="exp-title">AI 에이전트 기반 사무자동화 시스템 구축</div>
+                                            <ul class="exp-list">
+                                                <li><strong>AI 에이전트(Antigravity) 조작</strong> — 자동화 특화 AI를 활용한 실무용 맞춤형 솔루션 구축</li>
+                                                <li><strong>보고서 자동 생성</strong> — 매출 엑셀 데이터 → 차트·발표 대본 포함 완성형 PPT 자동 빌드</li>
+                                                <li><strong>반복 수작업 제로화</strong> — 입찰 서류 PDF 자동 병합, 이미지 일괄 가공, 폴더 자동 분류</li>
+                                                <li><strong>명령어 가이드 설계</strong> — 표준 양식 맞춤 회의록·정기 보고서용 에이전트 프롬프트 설계</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">
+                                            <div class="timeline-dot"></div>
+                                        </div>
+                                        <div class="timeline-content">
+                                            <div class="time">2021.03 - 2025.12</div>
+                                            <div class="exp-title">유니폼 제조업체 · 자재 관리부</div>
+                                            <ul class="exp-list">
+                                                <li>원단·단추·지퍼 등 원부자재 수급 일정 계획 수립 및 적정 재고 수준 유지</li>
+                                                <li>자재 입출고 프로세스 정립 및 실사/전산 재고 오차 분석으로 관리 정확도 향상</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Education -->
+                            <div class="resume-section fade-in-section">
+                                <h3 class="section-title">
+                                    <span class="section-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                                    Education
+                                </h3>
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">
+                                            <div class="timeline-dot"></div>
+                                        </div>
+                                        <div class="timeline-content">
+                                            <div class="time">2017.03 - 2021.02</div>
+                                            <div class="exp-title">한국대학교 경영학과 학사 졸업</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div> <!-- resume-body 끝 -->
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
